@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respiro ENP 1 — Salud Emocional y Manejo del Estrés Académico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            unam: {
+              DEFAULT: '#1E3A5F',
+              light: '#2B5282',
+              dark: '#142842',
+              soft: '#EEF3F8',
+            },
+            sage: {
+              DEFAULT: '#2E7D6B',
+              light: '#3A9681',
+              dark: '#225E50',
+              soft: '#EDF6F3',
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ocultar barra de scroll horizontal en móvil manteniendo desplazamiento fluido */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tarjetas de opción seleccionables */
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:has(input:checked) {
+      background-color: #EDF6F3;
+      border-color: #2E7D6B;
+      color: #142842;
+      box-shadow: 0 2px 10px -2px rgba(46, 125, 107, 0.15);
+    }
+    .option-card:has(input:checked) .radio-dot {
+      border-color: #2E7D6B;
+      background-color: #2E7D6B;
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+    }
+
+    /* Transición suave entre paneles */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+
+    /* Orbe de respiración guiada 4-7-8 */
+    .breath-orb {
+      transition: transform 4s ease-in-out, background-color 0.8s ease, box-shadow 0.8s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-soft selection:text-unam">
+
+  <!-- Encabezado Institucional Minimalista y Luminoso -->
+  <header class="bg-white border-b border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-5 pt-8 pb-7 sm:pt-11 sm:pb-9 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-unam-soft text-unam text-xs font-medium tracking-wide mb-4">
+        <span>ENP Plantel N° 1 «Gabino Barreda» · UNAM</span>
+        <span class="text-slate-400">•</span>
+        <span>Grupo 413 · Equipo 10</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight max-w-2xl mx-auto">
+        Respiro ENP 1 — Salud Emocional y Manejo del Estrés Académico
+      </h1>
+
+      <p class="mt-3.5 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+        «Un estudiante no deja sus problemas en la puerta de la preparatoria cuando entra a clases.» Este espacio informativo es libre, gratuito y confidencial.
+      </p>
+
+      <!-- Insignia de privacidad y anonimato -->
+      <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-soft border border-sage/20 text-sage-dark text-xs font-medium">
+        <svg class="w-3.5 h-3.5 text-sage shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span>100 % Anónimo: Sin cuentas, sin correos ni rastreo</span>
+      </div>
+    </div>
+
+    <!-- Navegación Tipo Cápsula + Barra de Progreso -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-100">
+      <div class="max-w-4xl mx-auto px-4 py-3">
+        <nav aria-label="Secciones de la página" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:justify-center">
+          <button type="button" id="nav-tab-inicial" onclick="showTab('tab-inicial')" class="nav-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-unam text-white shadow-sm cursor-pointer">
+            1. Diagnóstico Inicial
+          </button>
+          <button type="button" id="nav-tab-info" onclick="showTab('tab-info')" class="nav-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">
+            2. Información y Respiración
+          </button>
+          <button type="button" id="nav-tab-directorio" onclick="showTab('tab-directorio')" class="nav-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">
+            3. Directorio de Apoyo
+          </button>
+          <button type="button" id="nav-tab-salida" onclick="showTab('tab-salida')" class="nav-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">
+            4. Cuestionario Final
+          </button>
+          <button type="button" id="nav-tab-seguimiento" onclick="showTab('tab-seguimiento')" class="nav-pill shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">
+            5. Seguimiento
+          </button>
+        </nav>
+      </div>
+      <!-- Barra de progreso -->
+      <div class="w-full h-1 bg-slate-100">
+        <div id="progress-bar" class="h-full bg-sage transition-all duration-500 ease-out" style="width: 20%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: DIAGNÓSTICO INICIAL                                      -->
+    <!-- =================================================================== -->
+    <section id="tab-inicial" class="tab-panel animate-panel">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage">Paso 1 de 4</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Diagnóstico Inicial</h2>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Responde con sinceridad. No se recopila ningún dato personal; al guardar recibirás una breve orientación y podrás continuar al material de apoyo.
+          </p>
+        </div>
+
+        <form id="form-inicial" class="space-y-8">
+          <!-- Pregunta 1 -->
+          <div class="space-y-3">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              1. ¿Consideras que tu bienestar emocional influye directamente en tu desempeño académico?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_1" value="Sí, totalmente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, totalmente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_1" value="En gran medida" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>En gran medida</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_1" value="Poco" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Poco</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_1" value="No influye" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No influye</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pregunta 2 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              2. ¿Con qué frecuencia sientes que las responsabilidades escolares (tareas, exámenes, proyectos) te generan estrés?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_2" value="Casi siempre" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Casi siempre</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_2" value="Frecuentemente" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Frecuentemente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_2" value="Algunas veces" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Algunas veces</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_2" value="Rara vez o nunca" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Rara vez o nunca</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pregunta 3 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              3. ¿Consideras que las situaciones personales o familiares fuera de la escuela afectan tu concentración en clases?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_3" value="Sí, mucho" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, mucho</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_3" value="Moderadamente" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Moderadamente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_3" value="Muy poco" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy poco</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_3" value="Nada" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Nada</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pregunta 4 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              4. ¿Sabes a dónde acudir dentro de la ENP 1 o de la UNAM si necesitas orientación emocional o psicológica?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_4" value="Sí, conozco exactamente a dónde ir" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, conozco exactamente a dónde ir</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_4" value="Tengo una idea general" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Tengo una idea general</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_4" value="No estoy seguro(a)" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No estoy seguro(a)</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_4" value="No tengo idea" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No tengo idea</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pregunta 5 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              5. ¿Qué tan sencillo te resulta expresar cuando estás pasando por una situación emocional complicada?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_5" value="Muy sencillo" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy sencillo</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_5" value="Algo sencillo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Algo sencillo</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_5" value="Difícil por miedo a ser juzgado(a)" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Difícil por miedo a ser juzgado(a)</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_5" value="Muy difícil, prefiero guardármelo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy difícil, prefiero guardármelo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Pregunta 6 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              6. ¿Consideras que en tu entorno escolar se le da suficiente importancia a la salud emocional de los estudiantes?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_6" value="Sí, es suficiente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, es suficiente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_6" value="Se aborda parcialmente" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Se aborda parcialmente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_6" value="Hace falta mucha más atención" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Hace falta mucha más atención</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="ini_6" value="No se le da importancia" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No se le da importancia</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-end">
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-unam hover:bg-unam-light text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-all shadow-sm cursor-pointer">
+              <span>Guardar respuestas y ver orientación</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Tarjeta de Retroalimentación Personalizada -->
+        <div id="res-inicial" class="hidden mt-8 p-6 rounded-2xl bg-sage-soft border border-sage/25 animate-panel">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-slate-900">Gracias por compartir tu percepción</h3>
+              <p id="texto-retro-inicial" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+              <div class="mt-4">
+                <button type="button" onclick="showTab('tab-info')" class="inline-flex items-center gap-2 bg-sage hover:bg-sage-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors cursor-pointer">
+                  <span>Ir a Información y Respiración</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: INFORMACIÓN Y RESPIRACIÓN GUIADA 4-7-8                   -->
+    <!-- =================================================================== -->
+    <section id="tab-info" class="tab-panel hidden animate-panel">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage">Paso 2 de 4</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Comprender lo que sentimos</h2>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Reconocer que atravesamos un momento difícil no es debilidad; es el primer paso para cuidarnos y equilibrar nuestras responsabilidades escolares y personales.
+          </p>
+        </div>
+
+        <!-- Tres tarjetas informativas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-9">
+          <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70">
+            <div class="w-9 h-9 rounded-xl bg-unam-soft text-unam flex items-center justify-center mb-3.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">Lo que pasa fuera del aula importa</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Problemas familiares, presión económica o conflictos personales consumen energía mental. Es natural que cueste concentrarse en clase cuando cargas preocupaciones en casa.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">Señales de estrés académico</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Irritabilidad constante, insomnio antes de exámenes, bloqueo mental frente a tareas, cansancio extremo o la sensación de que nunca es suficiente.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70">
+            <div class="w-9 h-9 rounded-xl bg-sage-soft text-sage flex items-center justify-center mb-3.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 mb-1.5">Pedir ayuda sin miedo</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Hablar con alguien de confianza o con un profesional de la UNAM no te convierte en una molestia. Existen espacios confidenciales diseñados para escucharte.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ejercicio Interactivo de Respiración 4-7-8 -->
+        <div class="rounded-2xl bg-gradient-to-b from-sage-soft/70 to-slate-50 border border-sage/20 p-6 sm:p-9 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-white text-sage-dark text-xs font-semibold border border-sage/20 mb-2">
+            Pausa Activa · Autorregulación
+          </span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">Respiración Guiada 4 - 7 - 8</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1.5">
+            Úsala antes de un examen o cuando sientas saturación emocional para calmar tu sistema nervioso.
+          </p>
+
+          <div class="my-8 flex items-center justify-center">
+            <div id="breath-circle" class="breath-orb w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-unam text-white flex flex-col items-center justify-center shadow-[0_12px_30px_-6px_rgba(30,58,95,0.35)]">
+              <span id="breath-label" class="text-base sm:text-lg font-bold tracking-tight">Listo</span>
+              <span id="breath-sub" class="text-[11px] opacity-80 mt-0.5">4 · 7 · 8</span>
+            </div>
+          </div>
+
+          <p id="breath-instruction" class="text-sm font-medium text-slate-700 mb-5">
+            Presiona iniciar para comenzar un ciclo guiado
+          </p>
+
+          <button type="button" id="btn-breath" onclick="toggleBreath()" class="inline-flex items-center justify-center gap-2 bg-unam hover:bg-unam-light text-white font-semibold px-6 py-3 rounded-xl text-sm transition-all shadow-sm cursor-pointer">
+            Iniciar respiración guiada
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button type="button" onclick="showTab('tab-inicial')" class="w-full sm:w-auto text-sm font-medium text-slate-500 hover:text-slate-800 px-4 py-2 cursor-pointer">
+            ← Volver al diagnóstico
+          </button>
+          <button type="button" onclick="showTab('tab-directorio')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors cursor-pointer">
+            <span>Ver Directorio de Apoyo</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: DIRECTORIO DE APOYO                                      -->
+    <!-- =================================================================== -->
+    <section id="tab-directorio" class="tab-panel hidden animate-panel">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage">Paso 3 de 4</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Directorio de Orientación y Apoyo Gratuito</h2>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Servicios reales, gratuitos y confidenciales disponibles para estudiantes de la ENP Plantel 1 y jóvenes en México.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Recurso 1 -->
+          <div class="p-5 rounded-2xl border border-slate-200/90 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-unam">
+                <span>Plantel 1 · Presencial</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Orientación Educativa y Psicopedagogía · ENP Plantel 1</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Atención directa dentro de tu preparatoria para orientación escolar, canalización y acompañamiento.
+              </p>
+            </div>
+            <span class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-unam-soft text-unam text-xs font-semibold">
+              Acude a tu cubículo en el plantel
+            </span>
+          </div>
+
+          <!-- Recurso 2 -->
+          <div class="p-5 rounded-2xl border border-slate-200/90 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage">
+                <span>Comunidad UNAM · Gratuito</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Programa ESPORA Psicológica UNAM</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Espacio de Orientación y Atención Psicológica gratuito para estudiantes de bachillerato y licenciatura UNAM.
+              </p>
+            </div>
+            <a href="https://www.espora.unam.mx/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-semibold transition-colors">
+              <span>Sitio oficial ESPORA</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Recurso 3 -->
+          <div class="p-5 rounded-2xl border border-slate-200/90 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-unam">
+                <span>Facultad de Psicología UNAM</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Call Center de Atención Psicológica UNAM</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Orientación psicológica telefónica gratuita brindada por especialistas de la UNAM.
+              </p>
+            </div>
+            <a href="tel:5550250855" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-unam hover:bg-unam-light text-white text-xs sm:text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>55 5025 0855</span>
+            </a>
+          </div>
+
+          <!-- Recurso 4 -->
+          <div class="p-5 rounded-2xl border border-slate-200/90 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-sage">
+                <span>Nacional · 24 horas / 365 días</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">Línea de la Vida (Gobierno de México)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Apoyo emocional inmediato, gratuito y confidencial las 24 horas del día, los 365 días del año.
+              </p>
+            </div>
+            <a href="tel:8009112000" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>800 911 2000</span>
+            </a>
+          </div>
+
+          <!-- Recurso 5 -->
+          <div class="p-5 rounded-2xl border border-slate-200/90 hover:border-slate-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-unam">
+                <span>Consejería Telefónica Gratuita</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">SAPTEL (Sistema Nacional de Apoyo Psicológico)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Atención psicológica por teléfono brindada por profesionales certificados.
+              </p>
+            </div>
+            <a href="tel:5552598121" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-unam hover:bg-unam-light text-white text-xs sm:text-sm font-semibold transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>55 5259 8121</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button type="button" onclick="showTab('tab-info')" class="w-full sm:w-auto text-sm font-medium text-slate-500 hover:text-slate-800 px-4 py-2 cursor-pointer">
+            ← Volver a Información y Respiración
+          </button>
+          <button type="button" onclick="showTab('tab-salida')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors cursor-pointer">
+            <span>Ir al Cuestionario Final</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 4: CUESTIONARIO FINAL                                       -->
+    <!-- =================================================================== -->
+    <section id="tab-salida" class="tab-panel hidden animate-panel">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage">Paso 4 de 4 · Cierre</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Cuestionario Final</h2>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Ayúdanos a evaluar la utilidad de esta información. Al enviarlo, tus respuestas se registran automáticamente de manera 100 % anónima.
+          </p>
+        </div>
+
+        <form id="form-salida" class="space-y-8">
+          <!-- Salida 1 -->
+          <div class="space-y-3">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              1. ¿La información de esta página te permitió comprender mejor la importancia de atender tu salud emocional?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_1" value="Sí, completamente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, completamente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_1" value="En buena medida" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>En buena medida</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_1" value="Poco" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Poco</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_1" value="No" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salida 2 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              2. ¿Conociste nuevas alternativas o espacios de apoyo (en la UNAM o gratuitos) que no sabías que existían?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_2" value="Sí, varios recursos nuevos" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, varios recursos nuevos</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_2" value="Al menos uno nuevo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Al menos uno nuevo</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_2" value="Ya los conocía todos" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Ya los conocía todos</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_2" value="Ninguno" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Ninguno</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salida 3 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              3. Después de revisar el sitio, ¿consideras que los problemas personales y familiares influyen en la vida académica?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_3" value="Totalmente de acuerdo" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Totalmente de acuerdo</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_3" value="De acuerdo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>De acuerdo</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_3" value="En desacuerdo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>En desacuerdo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salida 4 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              4. ¿Qué tan clara, empática y fácil de comprender te pareció la información presentada en la página?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_4" value="Muy clara y útil" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy clara y útil</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_4" value="Clara en general" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Clara en general</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_4" value="Poco clara" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Poco clara</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_4" value="Confusa" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Confusa</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salida 5 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              5. ¿Consideras que este tipo de páginas anónimas deberían difundirse más dentro de la ENP Plantel 1?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_5" value="Sí, definitivamente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, definitivamente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_5" value="Sí, sería útil" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, sería útil</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_5" value="Me es indiferente" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Me es indiferente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="sal_5" value="No" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Salida 6 (Opcional) -->
+          <div class="space-y-2.5 pt-6 border-t border-slate-100">
+            <label for="sal_6_input" class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              6. ¿Qué otro tema o información te gustaría encontrar en una futura actualización de esta página? <span class="text-slate-400 font-normal">(Opcional)</span>
+            </label>
+            <textarea
+              id="sal_6_input"
+              name="sal_6"
+              rows="3"
+              placeholder="Escribe aquí tu sugerencia (por favor no incluyas nombres ni datos personales)..."
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white p-3.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition-all"
+            ></textarea>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button type="button" onclick="showTab('tab-directorio')" class="w-full sm:w-auto text-sm font-medium text-slate-500 hover:text-slate-800 px-4 py-2 cursor-pointer">
+              ← Volver al directorio
+            </button>
+            <button type="submit" id="btn-submit-salida" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-all shadow-sm cursor-pointer">
+              <span>Enviar respuestas anónimas</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Mensaje de Estado y Confirmación Cálida -->
+        <div id="res-salida" class="hidden mt-8 p-6 rounded-2xl bg-sage-soft border border-sage/25 animate-panel">
+          <div class="flex items-start gap-3.5">
+            <div id="icon-salida" class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 id="titulo-salida" class="text-base sm:text-lg font-bold text-slate-900">Enviando de forma anónima...</h3>
+              <p id="mensaje-salida" class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Por favor espera un momento mientras registramos tu participación sin guardar datos personales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 5: SEGUIMIENTO                                              -->
+    <!-- =================================================================== -->
+    <section id="tab-seguimiento" class="tab-panel hidden animate-panel">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] p-6 sm:p-10">
+        <div class="mb-8">
+          <span class="text-xs font-semibold uppercase tracking-wider text-unam">Semana 3 · Evaluación Posterior</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Cuestionario de Seguimiento</h2>
+          <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+            Si consultaste esta página hace algunos días o semanas, ayúdanos a evaluar de forma anónima si la información y las herramientas te resultaron útiles.
+          </p>
+        </div>
+
+        <form id="form-seguimiento" class="space-y-8">
+          <!-- Seg 1 -->
+          <div class="space-y-3">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              1. ¿Recuerdas la información principal o el ejercicio de respiración que consultaste en la página?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_1" value="Sí, los recuerdo claramente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, los recuerdo claramente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_1" value="Recuerdo algunos puntos" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Recuerdo algunos puntos</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_1" value="Muy poco" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy poco</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_1" value="No lo recuerdo" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No lo recuerdo</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Seg 2 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              2. ¿Utilizaste o guardaste alguno de los contactos o servicios de orientación mostrados en el directorio?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_2" value="Sí, guardé o usé un contacto" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, guardé o usé un contacto</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_2" value="Lo consideré para el futuro" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Lo consideré para el futuro</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_2" value="No por el momento" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No por el momento</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Seg 3 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              3. ¿Consideras que contar con espacios digitales anónimos sobre salud emocional sigue siendo útil para tu semestre?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_3" value="Muy útil" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Muy útil</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_3" value="Algo útil" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Algo útil</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_3" value="Poco útil" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Poco útil</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Seg 4 -->
+          <div class="space-y-3 pt-6 border-t border-slate-100">
+            <label class="block text-sm sm:text-base font-semibold text-slate-800 leading-snug">
+              4. ¿Te gustaría que la preparatoria difundiera de forma permanente este tipo de herramientas digitales?
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_4" value="Sí, totalmente" required class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí, totalmente</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_4" value="Sí" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>Sí</span>
+              </label>
+              <label class="option-card flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-slate-300 text-sm text-slate-700">
+                <input type="radio" name="seg_4" value="No estoy seguro(a)" class="sr-only">
+                <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 shrink-0 transition-all"></span>
+                <span>No estoy seguro(a)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-end">
+            <button type="submit" id="btn-submit-seg" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sage hover:bg-sage-dark text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition-all shadow-sm cursor-pointer">
+              <span>Enviar seguimiento anónimo</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Mensaje de Estado y Confirmación Seguimiento -->
+        <div id="res-seguimiento" class="hidden mt-8 p-6 rounded-2xl bg-sage-soft border border-sage/25 animate-panel">
+          <div class="flex items-start gap-3.5">
+            <div class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 id="titulo-seg" class="text-base font-bold text-slate-900">Enviando seguimiento de forma anónima...</h3>
+              <p id="mensaje-seg" class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Por favor espera un momento mientras registramos tus respuestas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Institucional -->
+  <footer class="border-t border-slate-200/80 bg-white py-6 px-4 text-center">
+    <p class="text-xs text-slate-500 max-w-2xl mx-auto leading-relaxed">
+      Proyecto Académico · Escuela Nacional Preparatoria Plantel N° 1 «Gabino Barreda» (UNAM) · Grupo 413 · Equipo 10.<br>
+      Este sitio tiene fines exclusivamente informativos y preventivos; no sustituye la atención médica ni psicológica profesional.
+    </p>
+  </footer>
+
+  <!-- Lógica de la Aplicación (Sin cookies, sin localStorage, 100% en memoria temporal) -->
+  <script>
+    // Endpoint privado de Google Apps Script del Equipo 10
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFFrneOj_RqhM8s7cbCsTZ0LuPEFOtRxw0apNfQ6yZ6xlDZq0mm77ck84cLj7sXrSZmg/exec";
+
+    // Memoria temporal de la sesión (se borra automáticamente al cerrar la pestaña)
+    const sessionAnswers = {
+      inicial: {}
+    };
+
+    const TAB_PROGRESS = {
+      "tab-inicial": 20,
+      "tab-info": 40,
+      "tab-directorio": 60,
+      "tab-salida": 80,
+      "tab-seguimiento": 100
+    };
+
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.remove("bg-unam", "text-white", "shadow-sm");
+        btn.classList.add("text-slate-600", "hover:text-slate-900", "hover:bg-slate-100");
+      });
+
+      const targetPanel = document.getElementById(tabId);
+      if (targetPanel) {
+        targetPanel.classList.remove("hidden");
+      }
+
+      const activeBtn = document.getElementById("nav-" + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-slate-600", "hover:text-slate-900", "hover:bg-slate-100");
+        activeBtn.classList.add("bg-unam", "text-white", "shadow-sm");
+        activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+
+      const progressEl = document.getElementById("progress-bar");
+      if (progressEl && TAB_PROGRESS[tabId]) {
+        progressEl.style.width = TAB_PROGRESS[tabId] + "%";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getLocalDateYYYYMMDD() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // 1. Diagnóstico Inicial (guardado en memoria temporal)
+    document.getElementById("form-inicial").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fd = new FormData(this);
+      sessionAnswers.inicial = {
+        ini_1: fd.get("ini_1") || "",
+        ini_2: fd.get("ini_2") || "",
+        ini_3: fd.get("ini_3") || "",
+        ini_4: fd.get("ini_4") || "",
+        ini_5: fd.get("ini_5") || "",
+        ini_6: fd.get("ini_6") || ""
+      };
+
+      let msg = "Tus respuestas iniciales se guardaron temporalmente para integrarse de forma anónima al final del recorrido. ";
+      if (sessionAnswers.inicial.ini_4.startsWith("No")) {
+        msg += "Notamos que aún no ubicas con certeza a dónde acudir en la UNAM: en el Paso 3 encontrarás contactos gratuitos y confidenciales.";
+      } else if (sessionAnswers.inicial.ini_2 === "Casi siempre" || sessionAnswers.inicial.ini_2 === "Frecuentemente") {
+        msg += "Identificas estrés escolar frecuente; en el siguiente paso preparamos una guía breve y un ejercicio de respiración 4-7-8 que puede ayudarte a calmar la tensión.";
+      } else {
+        msg += "Te invitamos a revisar la información breve, practicar la respiración guiada y conocer el directorio de apoyo.";
+      }
+
+      document.getElementById("texto-retro-inicial").textContent = msg;
+      const box = document.getElementById("res-inicial");
+      box.classList.remove("hidden");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // 4. Envío Automático y Silencioso del Cuestionario Final
+    document.getElementById("form-salida").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("btn-submit-salida");
+      const resBox = document.getElementById("res-salida");
+      const tituloEl = document.getElementById("titulo-salida");
+      const mensajeEl = document.getElementById("mensaje-salida");
+
+      const fd = new FormData(this);
+      const payload = {
+        tipo: "completo",
+        fecha: getLocalDateYYYYMMDD(),
+        ini_1: sessionAnswers.inicial.ini_1 || "No contestado",
+        ini_2: sessionAnswers.inicial.ini_2 || "No contestado",
+        ini_3: sessionAnswers.inicial.ini_3 || "No contestado",
+        ini_4: sessionAnswers.inicial.ini_4 || "No contestado",
+        ini_5: sessionAnswers.inicial.ini_5 || "No contestado",
+        ini_6: sessionAnswers.inicial.ini_6 || "No contestado",
+        sal_1: fd.get("sal_1") || "",
+        sal_2: fd.get("sal_2") || "",
+        sal_3: fd.get("sal_3") || "",
+        sal_4: fd.get("sal_4") || "",
+        sal_5: fd.get("sal_5") || "",
+        sal_6: (fd.get("sal_6") || "").trim() || "Sin comentario"
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-60", "pointer-events-none");
+      tituloEl.textContent = "Enviando de forma anónima...";
+      mensajeEl.textContent = "Por favor espera un momento mientras registramos tu participación sin guardar datos personales.";
+      resBox.classList.remove("hidden");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          tituloEl.textContent = "¡Gracias! Tus respuestas se han registrado de forma 100 % anónima.";
+          mensajeEl.textContent = "Tu participación ayuda a fortalecer la conciencia sobre la salud emocional en la ENP Plantel 1. Recuerda que puedes volver a consultar la guía o el directorio cuando lo necesites.";
+          submitBtn.innerHTML = '<span>Respuestas registradas</span>';
+        })
+        .catch(() => {
+          tituloEl.textContent = "¡Gracias por participar!";
+          mensajeEl.textContent = "No fue posible conectar con el servidor en este momento (revisa tu conexión a internet), pero agradecemos tu tiempo y reflexión.";
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-60", "pointer-events-none");
+        });
+    });
+
+    // 5. Envío Automático y Silencioso del Seguimiento
+    document.getElementById("form-seguimiento").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("btn-submit-seg");
+      const resBox = document.getElementById("res-seguimiento");
+      const tituloEl = document.getElementById("titulo-seg");
+      const mensajeEl = document.getElementById("mensaje-seg");
+
+      const fd = new FormData(this);
+      const payload = {
+        tipo: "seguimiento",
+        fecha: getLocalDateYYYYMMDD(),
+        seg_1: fd.get("seg_1") || "",
+        seg_2: fd.get("seg_2") || "",
+        seg_3: fd.get("seg_3") || "",
+        seg_4: fd.get("seg_4") || ""
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-60", "pointer-events-none");
+      tituloEl.textContent = "Enviando de forma anónima...";
+      mensajeEl.textContent = "Por favor espera un momento mientras registramos tus respuestas.";
+      resBox.classList.remove("hidden");
+      resBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          tituloEl.textContent = "¡Gracias! Tus respuestas se han registrado de forma 100 % anónima.";
+          mensajeEl.textContent = "Tu valoración posterior nos permite conocer el impacto real de esta iniciativa en la comunidad estudiantil.";
+          submitBtn.innerHTML = '<span>Seguimiento registrado</span>';
+        })
+        .catch(() => {
+          tituloEl.textContent = "¡Gracias por participar!";
+          mensajeEl.textContent = "No fue posible conectar con el servidor en este momento. Verifica tu conexión a internet e inténtalo de nuevo.";
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-60", "pointer-events-none");
+        });
+    });
+
+    // Ejercicio Interactivo de Respiración Guiada 4-7-8
+    let breathTimer = null;
+    let breathRunning = false;
+
+    function toggleBreath() {
+      const btn = document.getElementById("btn-breath");
+      const circle = document.getElementById("breath-circle");
+      const label = document.getElementById("breath-label");
+      const sub = document.getElementById("breath-sub");
+      const instr = document.getElementById("breath-instruction");
+
+      if (breathRunning) {
+        clearTimeout(breathTimer);
+        breathRunning = false;
+        btn.textContent = "Iniciar respiración guiada";
+        circle.style.transition = "transform 0.6s ease, background-color 0.5s ease";
+        circle.style.transform = "scale(1)";
+        circle.style.backgroundColor = "#1E3A5F";
+        label.textContent = "Listo";
+        sub.textContent = "4 · 7 · 8";
+        instr.textContent = "Ejercicio pausado. Presiona iniciar cuando quieras retomarlo.";
+        return;
+      }
+
+      breathRunning = true;
+      btn.textContent = "Detener ejercicio";
+
+      function runCycle() {
+        if (!breathRunning) return;
+
+        // Inhala 4 segundos
+        circle.style.transition = "transform 4s ease-in-out, background-color 0.8s ease";
+        circle.style.transform = "scale(1.24)";
+        circle.style.backgroundColor = "#2E7D6B";
+        label.textContent = "Inhala";
+        sub.textContent = "4 segundos";
+        instr.textContent = "Inhala profundamente por la nariz durante 4 segundos...";
+
+        breathTimer = setTimeout(() => {
+          if (!breathRunning) return;
+
+          // Sostén 7 segundos
+          circle.style.backgroundColor = "#2B5282";
+          label.textContent = "Sostén";
+          sub.textContent = "7 segundos";
+          instr.textContent = "Mantén el aire suavemente durante 7 segundos...";
+
+          breathTimer = setTimeout(() => {
+            if (!breathRunning) return;
+
+            // Exhala 8 segundos
+            circle.style.transition = "transform 8s ease-in-out, background-color 0.8s ease";
+            circle.style.transform = "scale(1)";
+            circle.style.backgroundColor = "#1E3A5F";
+            label.textContent = "Exhala";
+            sub.textContent = "8 segundos";
+            instr.textContent = "Suelta el aire despacio por la boca durante 8 segundos...";
+
+            breathTimer = setTimeout(() => {
+              if (breathRunning) runCycle();
+            }, 8000);
+          }, 7000);
+        }, 4000);
+      }
+
+      runCycle();
+    }
+  </script>
+</body>
+</html>
