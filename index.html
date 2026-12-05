@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respiro ENP 1 — Salud Emocional y Manejo del Estrés Académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --primary: #1E3A5F;
+      --primary-hover: #152A45;
+      --accent: #2E7D6B;
+      --accent-soft: #E6F4F1;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .progress-wrap {
+      margin-top: 1rem;
+      background: var(--surface-soft);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 1.25rem 1.25rem 0.25rem;
+      max-width: 820px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p.lead {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .notice {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .question-block {
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0;
+    }
+
+    .question-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
+      background: var(--surface);
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #FBFDFF;
+    }
+
+    .option-label input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .option-label:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: none;
+      border-radius: 12px;
+      padding: 0.8rem 1.4rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: #E2E8F0;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.92rem;
+      border: 1px solid rgba(46, 125, 107, 0.25);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-item {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .info-item h3 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .breath-box {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(180deg, #F8FAFC 0%, var(--accent-soft) 100%);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-top: 1.25rem;
+    }
+
+    .breath-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 0 0 12px rgba(46, 125, 107, 0.14);
+      transition: transform 4s ease-in-out, background-color 0.6s ease;
+    }
+
+    .breath-circle.inhale {
+      transform: scale(1.22);
+      background: var(--primary);
+    }
+
+    .breath-circle.hold {
+      transform: scale(1.22);
+      background: #2563EB;
+    }
+
+    .breath-circle.exhale {
+      transform: scale(0.95);
+      background: var(--accent);
+      transition-duration: 8s;
+    }
+
+    .directory-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .dir-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .dir-card h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .dir-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .dir-tag {
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-toast {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.92rem;
+      border: 1px solid rgba(46, 125, 107, 0.3);
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 2rem auto 0;
+      padding: 0 1.25rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="badge">ENP Plantel N° 1 «Gabino Barreda» · UNAM · 100 % Anónimo</div>
+      <h1>Respiro ENP 1</h1>
+      <p class="subtitle">Salud emocional, manejo del estrés académico y orientación estudiantil</p>
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-pills" aria-label="Secciones del recorrido">
+    <button class="nav-btn active" data-step="0" onclick="goStep(0)">1. Diagnóstico Inicial</button>
+    <button class="nav-btn" data-step="1" onclick="goStep(1)">2. Guía y Calma</button>
+    <button class="nav-btn" data-step="2" onclick="goStep(2)">3. Directorio de Apoyo</button>
+    <button class="nav-btn" data-step="3" onclick="goStep(3)">4. Cuestionario Final</button>
+    <button class="nav-btn" data-step="4" onclick="goStep(4)">5. Seguimiento</button>
+  </nav>
+
+  <main>
+    <!-- PASO 1: DIAGNÓSTICO INICIAL -->
+    <section class="section active" id="step-0">
+      <div class="card">
+        <h2>Paso 1 · Cuestionario Diagnóstico Inicial</h2>
+        <p class="lead">Responde con sinceridad cómo te sientes actualmente. No se guarda tu nombre, correo ni matrícula.</p>
+        <div class="notice">
+          <strong>Aviso importante:</strong> Este espacio tiene fines educativos y de orientación estudiantil; no sustituye la atención psicológica ni médica profesional.
+        </div>
+
+        <form id="formInicial">
+          <div class="question-block">
+            <div class="question-title">1. ¿Cómo describirías tu bienestar emocional durante las últimas dos semanas?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_1" value="Muy bueno" required> Muy bueno</label>
+              <label class="option-label"><input type="radio" name="ini_1" value="Bueno"> Bueno</label>
+              <label class="option-label"><input type="radio" name="ini_1" value="Regular"> Regular</label>
+              <label class="option-label"><input type="radio" name="ini_1" value="Bajo / Difícil"> Bajo / Difícil</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">2. ¿Con qué frecuencia sientes estrés o saturación por tareas, exámenes o proyectos?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_2" value="Rara vez" required> Rara vez</label>
+              <label class="option-label"><input type="radio" name="ini_2" value="A veces"> A veces</label>
+              <label class="option-label"><input type="radio" name="ini_2" value="Frecuentemente"> Frecuentemente</label>
+              <label class="option-label"><input type="radio" name="ini_2" value="Casi todos los días"> Casi todos los días</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">3. ¿Sientes que las situaciones familiares o personales influyen en tu concentración en clase?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_3" value="Nada" required> Nada</label>
+              <label class="option-label"><input type="radio" name="ini_3" value="Poco"> Poco</label>
+              <label class="option-label"><input type="radio" name="ini_3" value="Bastante"> Bastante</label>
+              <label class="option-label"><input type="radio" name="ini_3" value="Mucho"> Mucho</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">4. ¿Conoces algún servicio gratuito de apoyo psicológico dentro de la ENP 1 o de la UNAM?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_4" value="Sí, lo conozco bien" required> Sí, lo conozco bien</label>
+              <label class="option-label"><input type="radio" name="ini_4" value="He escuchado algo"> He escuchado algo</label>
+              <label class="option-label"><input type="radio" name="ini_4" value="No conozco ninguno"> No conozco ninguno</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">5. Cuando te sientes abrumado(a), ¿qué tan fácil te resulta expresarlo o pedir ayuda?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_5" value="Muy fácil" required> Muy fácil</label>
+              <label class="option-label"><input type="radio" name="ini_5" value="Algo fácil"> Algo fácil</label>
+              <label class="option-label"><input type="radio" name="ini_5" value="Difícil"> Difícil</label>
+              <label class="option-label"><input type="radio" name="ini_5" value="Muy difícil"> Muy difícil</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">6. ¿Qué tan importante consideras hablar de salud emocional dentro de la preparatoria?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="ini_6" value="Indispensable" required> Indispensable</label>
+              <label class="option-label"><input type="radio" name="ini_6" value="Muy importante"> Muy importante</label>
+              <label class="option-label"><input type="radio" name="ini_6" value="Poco importante"> Poco importante</label>
+            </div>
+          </div>
+
+          <div id="feedbackInicial" class="feedback-box"></div>
+
+          <div class="actions">
+            <span></span>
+            <button type="submit" class="btn btn-primary">Guardar respuestas iniciales y continuar →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PASO 2: GUÍA Y CALMA -->
+    <section class="section" id="step-1">
+      <div class="card">
+        <h2>Paso 2 · Guía Práctica y Pausa de Respiración</h2>
+        <p class="lead">Comprender lo que sientes es el primer paso para recuperar el equilibrio sin exigirte de más.</p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <h3>Estrés académico vs. agotamiento</h3>
+            <p>El estrés puntual ayuda a cumplir una entrega, pero cuando se vuelve constante afecta el sueño, la memoria y el ánimo. Dividir tus pendientes en bloques de 25 minutos reduce la sensación de parálisis.</p>
+          </div>
+          <div class="info-item">
+            <h3>Entorno personal y escolar</h3>
+            <p>Las preocupaciones en casa, amistades o cambios propios de la prepa impactan tu rendimiento. Reconocerlo te permite ajustar expectativas y no culparte por tener días difíciles.</p>
+          </div>
+          <div class="info-item">
+            <h3>Pedir ayuda es autocuidado</h3>
+            <p>Hablar con un docente de confianza, Orientación Educativa o un especialista universitario te da herramientas concretas antes de que el malestar crezca.</p>
+          </div>
+        </div>
+
+        <div class="breath-box">
+          <div class="breath-circle" id="breathCircle">Listo</div>
+          <h3 style="color: var(--primary); margin-bottom: 0.3rem;">Ejercicio de Respiración Guiada 4-7-8</h3>
+          <p id="breathText" style="color: var(--text-muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto 1rem;">
+            Inhala en 4 segundos, sostén el aire 7 segundos y exhala despacio durante 8 segundos para bajar la activación física del estrés.
+          </p>
+          <button type="button" class="btn btn-accent" id="breathBtn" onclick="toggleBreathing()">Iniciar pausa de 1 minuto</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="goStep(0)">← Anterior</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(2)">Ver Directorio de Apoyo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 3: DIRECTORIO DE APOYO -->
+    <section class="section" id="step-2">
+      <div class="card">
+        <h2>Paso 3 · Directorio Gratuito y Confidencial (UNAM y México)</h2>
+        <p class="lead">Guarda o ten a la mano estas opciones oficiales si tú o alguien cercano necesita orientación profesional.</p>
+
+        <div class="directory-list">
+          <div class="dir-card">
+            <div>
+              <h3>Departamento de Orientación Educativa · ENP 1</h3>
+              <p>Acompañamiento psicopedagógico y canalización directa dentro de la Escuela Nacional Preparatoria Plantel N° 1 «Gabino Barreda».</p>
+            </div>
+            <span class="dir-tag">Presencial en Plantel</span>
+          </div>
+
+          <div class="dir-card">
+            <div>
+              <h3>Programa ESPORA Psicológica · UNAM</h3>
+              <p>Atención psicológica breve, confidencial y gratuita dirigida especialmente a estudiantes de bachillerato y licenciatura de la UNAM.</p>
+            </div>
+            <span class="dir-tag">espora.unam.mx</span>
+          </div>
+
+          <div class="dir-card">
+            <div>
+              <h3>Call Center de Atención Psicológica · Facultad de Psicología UNAM</h3>
+              <p>Orientación psicológica telefónica gratuita brindada por especialistas de la UNAM de lunes a viernes.</p>
+            </div>
+            <span class="dir-tag">Tel: 55 5025 0855</span>
+          </div>
+
+          <div class="dir-card">
+            <div>
+              <h3>Línea de la Vida (Gobierno de México)</h3>
+              <p>Apoyo emocional gratuito, confidencial y disponible las 24 horas, los 365 días del año, en todo el país.</p>
+            </div>
+            <span class="dir-tag">Tel: 800 911 2000 (24/7)</span>
+          </div>
+
+          <div class="dir-card">
+            <div>
+              <h3>SAPTEL · Sistema Nacional de Apoyo Psicológico</h3>
+              <p>Servicio gratuito de intervención en crisis y consejo psicológico por teléfono con atención continua.</p>
+            </div>
+            <span class="dir-tag">Tel: 55 5259 8121</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="goStep(1)">← Anterior</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(3)">Ir al Cuestionario Final →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 4: CUESTIONARIO FINAL -->
+    <section class="section" id="step-3">
+      <div class="card">
+        <h2>Paso 4 · Cuestionario de Salida</h2>
+        <p class="lead">Ayúdanos a evaluar si esta información te resultó útil. Al enviar, tus respuestas anónimas se registran automáticamente.</p>
+
+        <form id="formFinal">
+          <div class="question-block">
+            <div class="question-title">1. Después de revisar la guía, ¿qué tanto comprendes cómo manejar el estrés académico?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="sal_1" value="Mucho mejor" required> Mucho mejor</label>
+              <label class="option-label"><input type="radio" name="sal_1" value="Un poco mejor"> Un poco mejor</label>
+              <label class="option-label"><input type="radio" name="sal_1" value="Igual que antes"> Igual que antes</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">2. ¿Identificaste al menos un recurso o servicio gratuito de apoyo que no conocías?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="sal_2" value="Sí, varios" required> Sí, varios</label>
+              <label class="option-label"><input type="radio" name="sal_2" value="Sí, al menos uno"> Sí, al menos uno</label>
+              <label class="option-label"><input type="radio" name="sal_2" value="Ya los conocía todos"> Ya los conocía todos</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">3. ¿Qué tan claro te parece reconocer cuándo los problemas personales influyen en la escuela?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="sal_3" value="Muy claro" required> Muy claro</label>
+              <label class="option-label"><input type="radio" name="sal_3" value="Algo claro"> Algo claro</label>
+              <label class="option-label"><input type="radio" name="sal_3" value="Poco claro"> Poco claro</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">4. ¿Qué tan clara y accesible te pareció la presentación de esta página?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="sal_4" value="Muy clara y útil" required> Muy clara y útil</label>
+              <label class="option-label"><input type="radio" name="sal_4" value="Adecuada"> Adecuada</label>
+              <label class="option-label"><input type="radio" name="sal_4" value="Puede mejorar"> Puede mejorar</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">5. ¿Consideras que este recurso debería difundirse de forma permanente en la ENP 1?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="sal_5" value="Totalmente de acuerdo" required> Totalmente de acuerdo</label>
+              <label class="option-label"><input type="radio" name="sal_5" value="De acuerdo"> De acuerdo</label>
+              <label class="option-label"><input type="radio" name="sal_5" value="En desacuerdo"> En desacuerdo</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">6. Sugerencia o tema que te gustaría incluir (opcional, sin datos personales):</div>
+            <textarea name="sal_6" placeholder="Escribe aquí alguna idea o comentario breve..."></textarea>
+          </div>
+
+          <div id="toastFinal" class="status-toast"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" onclick="goStep(2)">← Anterior</button>
+            <button type="submit" class="btn btn-accent" id="btnEnviarFinal">Finalizar y enviar respuestas anónimas ✓</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PASO 5: SEGUIMIENTO -->
+    <section class="section" id="step-4">
+      <div class="card">
+        <h2>Paso 5 · Cuestionario Breve de Seguimiento</h2>
+        <p class="lead">Si ya habías visitado este espacio hace unos días, cuéntanos cómo te ha ido aplicando las recomendaciones.</p>
+
+        <form id="formSeguimiento">
+          <div class="question-block">
+            <div class="question-title">1. ¿Recuerdas las estrategias de manejo del estrés revisadas en Respiro ENP 1?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="seg_1" value="Sí, las recuerdo bien" required> Sí, las recuerdo bien</label>
+              <label class="option-label"><input type="radio" name="seg_1" value="Parcialmente"> Parcialmente</label>
+              <label class="option-label"><input type="radio" name="seg_1" value="No las recuerdo"> No las recuerdo</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">2. ¿Has utilizado o compartido algún contacto del directorio de apoyo?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="seg_2" value="Sí, lo usé para mí" required> Sí, lo usé para mí</label>
+              <label class="option-label"><input type="radio" name="seg_2" value="Lo compartí con alguien"> Lo compartí con alguien</label>
+              <label class="option-label"><input type="radio" name="seg_2" value="Aún no, pero lo guardé"> Aún no, pero lo guardé</label>
+              <label class="option-label"><input type="radio" name="seg_2" value="No"> No</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">3. ¿Qué tan útiles han sido los ejercicios de pausa y organización en tu semana escolar?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="seg_3" value="Muy útiles" required> Muy útiles</label>
+              <label class="option-label"><input type="radio" name="seg_3" value="Algo útiles"> Algo útiles</label>
+              <label class="option-label"><input type="radio" name="seg_3" value="Poco útiles"> Poco útiles</label>
+            </div>
+          </div>
+
+          <div class="question-block">
+            <div class="question-title">4. ¿Recomendarías mantener esta herramienta activa para futuras generaciones de la ENP 1?</div>
+            <div class="options-grid">
+              <label class="option-label"><input type="radio" name="seg_4" value="Sí, definitivamente" required> Sí, definitivamente</label>
+              <label class="option-label"><input type="radio" name="seg_4" value="Tal vez"> Tal vez</label>
+              <label class="option-label"><input type="radio" name="seg_4" value="No"> No</label>
+            </div>
+          </div>
+
+          <div id="toastSeg" class="status-toast"></div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" onclick="goStep(3)">← Anterior</button>
+            <button type="submit" class="btn btn-primary" id="btnEnviarSeg">Enviar seguimiento anónimo ✓</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto escolar de orientación y bienestar estudiantil · ENP Plantel N° 1 «Gabino Barreda» UNAM · Participación 100 % anónima.
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFFrneOj_RqhM8s7cbCsTZ0LuPEFOtRxw0apNfQ6yZ6xlDZq0mm77ck84cLj7sXrSZmg/exec";
+    let respuestasIniciales = {};
+    let breathTimer = null;
+    let breathRunning = false;
+
+    function goStep(index) {
+      document.querySelectorAll('.section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      document.getElementById('progressBar').style.width = ((index + 1) * 20) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('formInicial').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      respuestasIniciales = Object.fromEntries(fd.entries());
+
+      const fb = document.getElementById('feedbackInicial');
+      fb.style.display = 'block';
+      fb.innerHTML = '<strong>¡Gracias por compartir cómo te sientes!</strong> Tus respuestas iniciales quedaron listas en esta sesión. Continúa a la guía breve y al finalizar podrás enviar todo de forma 100 % anónima.';
+
+      setTimeout(() => goStep(1), 900);
+    });
+
+    function toggleBreathing() {
+      const circle = document.getElementById('breathCircle');
+      const text = document.getElementById('breathText');
+      const btn = document.getElementById('breathBtn');
+
+      if (breathRunning) {
+        breathRunning = false;
+        clearTimeout(breathTimer);
+        circle.className = 'breath-circle';
+        circle.textContent = 'Listo';
+        text.textContent = 'Ejercicio pausado. Puedes retomarlo cuando necesites bajar el ritmo.';
+        btn.textContent = 'Iniciar pausa de 1 minuto';
+        return;
+      }
+
+      breathRunning = true;
+      btn.textContent = 'Detener ejercicio';
+      let cycles = 0;
+
+      function runCycle() {
+        if (!breathRunning || cycles >= 3) {
+          breathRunning = false;
+          circle.className = 'breath-circle';
+          circle.textContent = '¡Bien!';
+          text.textContent = 'Pausa completada. Tómate un segundo antes de continuar con tus actividades.';
+          btn.textContent = 'Repetir pausa de 1 minuto';
+          return;
+        }
+        cycles++;
+        circle.className = 'breath-circle inhale';
+        circle.textContent = 'Inhala (4s)';
+        text.textContent = 'Ciclo ' + cycles + ' de 3 · Toma aire suavemente por la nariz...';
+
+        breathTimer = setTimeout(() => {
+          if (!breathRunning) return;
+          circle.className = 'breath-circle hold';
+          circle.textContent = 'Sostén (7s)';
+          text.textContent = 'Ciclo ' + cycles + ' de 3 · Mantén el aire sin tensar los hombros...';
+
+          breathTimer = setTimeout(() => {
+            if (!breathRunning) return;
+            circle.className = 'breath-circle exhale';
+            circle.textContent = 'Exhala (8s)';
+            text.textContent = 'Ciclo ' + cycles + ' de 3 · Suelta el aire despacio por la boca...';
+
+            breathTimer = setTimeout(runCycle, 8000);
+          }, 7000);
+        }, 4000);
+      }
+
+      runCycle();
+    }
+
+    async function enviarDatos(payload, toastEl, btnEl, textoOriginal) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Enviando de forma anónima...';
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        toastEl.style.display = 'block';
+        toastEl.innerHTML = '<strong>¡Listo! Tus respuestas anónimas se guardaron correctamente.</strong> Gracias por participar en Respiro ENP 1.';
+        btnEl.textContent = 'Enviado ✓';
+      } catch (err) {
+        toastEl.style.display = 'block';
+        toastEl.innerHTML = '<strong>Hubo un detalle de conexión.</strong> Verifica tu internet e inténtalo de nuevo.';
+        btnEl.disabled = false;
+        btnEl.textContent = textoOriginal;
+      }
+    }
+
+    document.getElementById('formFinal').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const finales = Object.fromEntries(fd.entries());
+
+      const payload = {
+        tipo: 'completo',
+        fecha: new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' }),
+        ini_1: respuestasIniciales.ini_1 || 'No contestado',
+        ini_2: respuestasIniciales.ini_2 || 'No contestado',
+        ini_3: respuestasIniciales.ini_3 || 'No contestado',
+        ini_4: respuestasIniciales.ini_4 || 'No contestado',
+        ini_5: respuestasIniciales.ini_5 || 'No contestado',
+        ini_6: respuestasIniciales.ini_6 || 'No contestado',
+        sal_1: finales.sal_1 || '',
+        sal_2: finales.sal_2 || '',
+        sal_3: finales.sal_3 || '',
+        sal_4: finales.sal_4 || '',
+        sal_5: finales.sal_5 || '',
+        sal_6: (finales.sal_6 || '').trim() || 'Sin comentario'
+      };
+
+      enviarDatos(
+        payload,
+        document.getElementById('toastFinal'),
+        document.getElementById('btnEnviarFinal'),
+        'Finalizar y enviar respuestas anónimas ✓'
+      );
+    });
+
+    document.getElementById('formSeguimiento').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const seg = Object.fromEntries(fd.entries());
+
+      const payload = {
+        tipo: 'seguimiento',
+        fecha: new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' }),
+        seg_1: seg.seg_1 || '',
+        seg_2: seg.seg_2 || '',
+        seg_3: seg.seg_3 || '',
+        seg_4: seg.seg_4 || ''
+      };
+
+      enviarDatos(
+        payload,
+        document.getElementById('toastSeg'),
+        document.getElementById('btnEnviarSeg'),
+        'Enviar seguimiento anónimo ✓'
+      );
+    });
+  </script>
+</body>
+</html>
